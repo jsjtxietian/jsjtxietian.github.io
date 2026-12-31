@@ -16,6 +16,61 @@
     </div>
     <% if (page.content) { %><div class="prose standalone-prose"><%- page.content %></div><% } %>
   </section>
+<% } else if (page.type === 'projects') { %>
+  <% const { items: projects, types: projectTypes } = site_projects(); %>
+  <% const intro = theme.projects_intro || page.description || ''; %>
+  <section class="page-shell collection-page projects-page">
+    <header class="page-heading">
+      <h1>Projects</h1>
+      <p data-projects-summary data-intro="<%= intro %>" data-total="<%= projects.length %>"><%= intro || (projects.length + ' 项作品。') %></p>
+    </header>
+    <% if (projectTypes.length > 1) { %>
+      <div class="projects-filter">
+        <span>按类型浏览</span>
+        <ul class="projects-type-list">
+          <li>
+            <a href="<%- url_for('/projects/') %>" data-project-type="" class="is-active">全部</a>
+            <span class="projects-type-count"><%= projects.length %></span>
+          </li>
+          <% projectTypes.forEach(function(group) { %>
+            <li>
+              <a href="<%- url_for('/projects/') %>?type=<%- encodeURIComponent(group.name) %>" data-project-type="<%- encodeURIComponent(group.name) %>"><%= group.name %></a>
+              <span class="projects-type-count"><%= group.count %></span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+    <div class="project-grid">
+      <% projects.forEach(function(project) { %>
+        <article class="project-card" data-project-type="<%- encodeURIComponent(project.type) %>">
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <% if (project.type) { %><span class="project-type"><%= project.type %></span><% } %>
+              <% if (project.year) { %><span class="project-year"><%= project.year %></span><% } %>
+            </div>
+            <h2>
+              <a class="project-primary-link" href="<%- project.url %>"<%- project.external ? ' target="_blank" rel="noopener"' : '' %>><%= project.title %></a>
+            </h2>
+            <% if (project.subtitle) { %><p class="project-subtitle"><%= project.subtitle %></p><% } %>
+            <% if (project.description) { %><p class="project-description"><%= project.description %></p><% } %>
+          </div>
+          <div class="project-card-footer">
+            <% if (project.links && project.links.length) { %>
+              <div class="project-sublinks">
+                <% project.links.forEach(function(link) { %>
+                  <a class="project-sublink" href="<%- link.url %>"<%- link.external ? ' target="_blank" rel="noopener"' : '' %>><%= link.name %><% if (link.external) { %><span aria-hidden="true">↗</span><% } %></a>
+                <% }) %>
+              </div>
+            <% } %>
+            <span class="project-action" aria-hidden="true"><%= project.action %> <span class="project-arrow"><%= project.external ? '↗' : '→' %></span></span>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <p class="projects-empty" hidden>没有找到这个分类下的作品。</p>
+    <% if (page.content) { %><div class="prose standalone-prose"><%- page.content %></div><% } %>
+  </section>
 <% } else if (page.type === 'about') { %>
   <section class="page-shell about-page">
     <header class="page-heading">

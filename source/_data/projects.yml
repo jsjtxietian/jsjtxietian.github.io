@@ -1,0 +1,34 @@
+# 独立作品数据（非站内博文类项目，如播客、专栏、外链项目、纯静态 Web 游戏 demo）。
+# 站内译作或带配套文章的作品无需写在这里，直接在对应 source/_posts/*.md 的 front-matter 里添加 `project:` 字段即可自动收录。
+
+- title: 无用之人
+  subtitle: Podcast · 小宇宙
+  type: Podcast
+  year: '2022–'
+  date: '2022-05-01'
+  description: 和朋友们一起录的个人播客，主要用来聊聊天，记录读书、生活与一些不成体系的漫谈。
+  url: https://www.xiaoyuzhoufm.com/podcast/623f04b56b3462c782581463
+  action: Listen
+
+- title: CDI NOW
+  subtitle: “宁静技术”与万物互联的人机交互
+  type: Editorial
+  year: '2021'
+  date: '2021-01-01'
+  description: 读研期间主持的交互设计专栏，关注人机交互、媒介与技术文化议题。
+  url: https://mp.weixin.qq.com/s/ij8w95uHW632oNAsZ4iJXw
+  action: View
+
+# 未来挂纯静态 Web 独立游戏 demo 示例（打包产物放到 source/demos/<slug>/，Hexo 已配置 skip_render 原样输出）：
+# - title: 游戏名
+#   subtitle: Web Indie Game Demo
+#   type: Game Demo
+#   year: '2027'
+#   date: '2027-01-01'
+#   description: 一句话介绍这个 demo 的玩法或灵感。
+#   url: /demos/my-game/
+#   action: Play demo
+#   external: true
+#   links:
+#     - name: GitHub
+#       url: https://github.com/jsjtxietian/my-game

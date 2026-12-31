@@ -10,6 +10,8 @@ nav:
     path: /
   - name: Archives
     path: /archives/
+  - name: Projects
+    path: /projects/
   - name: Friends
     path: /friends/
   - name: About
@@ -28,6 +30,8 @@ code_copy:
 
 mathjax:
   enable: true
+
+projects_intro: 译作、播客等作品。
 
 friends:
   - nickname: mwish

@@ -61,6 +61,7 @@
       if (from.origin === location.origin && from.pathname !== location.pathname) {
         backLink.href = from.href;
         if (from.pathname.startsWith('/archives')) backLink.textContent = '← Back to archive';
+        else if (from.pathname.startsWith('/projects')) backLink.textContent = '← Back to projects';
       }
     } catch (_) {}
   }
@@ -88,6 +89,49 @@
     if (summary && selectedTag) summary.textContent = `${visibleCount} 篇关于 #${selectedTag} 的文章。`;
     const empty = archivePage.querySelector('.archive-empty');
     if (empty) empty.hidden = visibleCount !== 0;
+  }
+
+  const projectsPage = document.querySelector('.projects-page');
+  if (projectsPage) {
+    const cards = [...projectsPage.querySelectorAll('.project-card')];
+    const filterLinks = [...projectsPage.querySelectorAll('.projects-filter [data-project-type]')];
+    const summary = projectsPage.querySelector('[data-projects-summary]');
+    const empty = projectsPage.querySelector('.projects-empty');
+
+    const applyProjectFilter = (selectedType) => {
+      const encoded = selectedType ? encodeURIComponent(selectedType) : '';
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const visible = !encoded || card.dataset.projectType === encoded;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      filterLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.projectType === encoded);
+      });
+      if (summary) {
+        summary.textContent = selectedType
+          ? `${visibleCount} 项 ${selectedType} 作品。`
+          : (summary.dataset.intro || `${summary.dataset.total} 项作品。`);
+      }
+      if (empty) empty.hidden = visibleCount !== 0;
+    };
+
+    applyProjectFilter(new URLSearchParams(window.location.search).get('type'));
+
+    filterLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const nextType = link.dataset.projectType ? decodeURIComponent(link.dataset.projectType) : '';
+        applyProjectFilter(nextType);
+        const url = new URL(window.location.href);
+        if (nextType) url.searchParams.set('type', nextType);
+        else url.searchParams.delete('type');
+        history.replaceState(null, '', url);
+      });
+    });
   }
 
   const articleBody = document.querySelector('[data-article-body]');

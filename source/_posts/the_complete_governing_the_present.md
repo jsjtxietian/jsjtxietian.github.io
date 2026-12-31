@@ -4,6 +4,14 @@ tags:
   - Translation
   - LiberalArt
 date: 2026-12-07
+project:
+  subtitle: Governing the Present · Peter Miller & Nikolas Rose
+  type: Translation
+  description: 英国治理术学派代表作完整译本，从心理学、会计、消费与专家权威切入，考察现代自由民主社会的治理机制。
+  action: Read
+  links:
+    - name: 豆瓣
+      url: https://book.douban.com/subject/4544577/
 ---
 
 > 完整版，原因详见 [重新翻译 Governing the Present](https://jsjtxietian.space/2026/11/22/governing_the_present_retranslate/)，之前只贴了部分翻译，这次统一补全。

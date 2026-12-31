@@ -4,6 +4,15 @@ tags:
   - Translation
   - LiberalArt
 date: 2026-12-27
+project:
+  title: 追悼：荷马《伊利亚特》重述
+  subtitle: Memorial · Alice Oswald
+  type: Translation
+  description: 爱丽丝·奥斯瓦尔德对《伊利亚特》的口述挽歌重述，抽去叙事，仅留存士兵小传与明喻；中英对照完整译本。
+  action: Read
+  links:
+    - name: 豆瓣
+      url: https://book.douban.com/subject/11631897/
 ---
 
 > 继续我的翻译大业，依然是 Carbon 初稿 + Neon 审稿。以后读书，尤其是非文学类，再也不用等中文翻译了，力大砖飞就是干！
